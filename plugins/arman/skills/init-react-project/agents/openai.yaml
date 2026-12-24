@@ -1,0 +1,7 @@
+interface:
+  display_name: "Initialize a React Project"
+  short_description: "Set up React, Vite+, Tailwind CSS, and Lyra shadcn/ui"
+  default_prompt: "Use $init-react-project to initialize a React project in the current directory and create a Git commit for each stage."
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: Slidev
+  short_description: Slidev · 仅手动调用
+policy:
+  allow_implicit_invocation: false

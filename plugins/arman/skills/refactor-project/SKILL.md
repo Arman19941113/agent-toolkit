@@ -1,0 +1,57 @@
+---
+name: refactor-project
+description: "Analyze and improve system architecture, module boundaries, file organization, naming, user-facing copy, and translations. Supports scoped changes and read-only reviews. Use only when explicitly invoked as $refactor-project."
+---
+
+# Refactor Project
+
+Review the full requested scope and be conservative about edits by default. A review that leaves some or all workflows unchanged can be a success. Stay read-only when the user asks only for analysis, a review, or a plan. Preserve observable behavior when restructuring code or renaming symbols. Verify all edits and report changes to user-facing copy and translations separately.
+
+## Set the scope
+
+- Follow project instructions and respect any limits on directories, modules, changesets, languages, or review areas. Default to the current project. Trace dependencies and callers outside the scope as needed. If a complete fix requires edits outside that scope, recommend it without making partial changes.
+- Prioritize duplicated business rules that must evolve together and coordinated edits that are easy to miss. Unless the user explicitly requests a redesign, change a working interface or move responsibilities across layers only when project evidence shows a maintenance problem that a local change cannot address. Keep architectural preferences as recommendations.
+- Inspect existing changes and preserve the user's work and staging state. Edit maintained sources and skip vendored code, caches, and generated output. When the user limits the scope to uncommitted changes, include staged, unstaged, and untracked files. If that set is empty, say so and stop. If a requested diff is unavailable, report the limitation without widening the scope.
+- Identify the stack, entry points, and conventions from project documentation, build configuration, public interfaces, and tests. Skip irrelevant checks. Avoid introducing a localization framework into a single-language project.
+
+## Large repositories
+
+In both normal mode and Persistent mode, split the review by workflow when the scope spans independently testable paths or is too large to verify reliably in one pass. Handle small, cohesive requests directly. Keep the original working tree as the baseline. Preserve the agreed scope and read-only constraints when resuming.
+
+- Map entry points, module responsibilities, shared contracts, consumers, dependencies, and available checks. Locate relevant definitions, callers, and tests first. Read whole files when the surrounding context matters.
+- When multiple workflows can be assessed independently and delegation is available and permitted, use subagents for parallel, read-only analysis. Give each reviewer a distinct scope and the same baseline and constraints. Ask for evidence with source locations, impact, the smallest viable change, reasons to keep the current implementation, and a recommendation. A reviewer may find nothing worth changing. When working alone, assess the workflows separately.
+- Before the first edit, the lead agent gathers findings across all workflows, merges duplicates, and weighs candidates using [Implement and verify](#implement-and-verify). For each significant candidate, record the decision (implement, recommend only, or leave unchanged) and its rationale in a concise in-session checklist. This selection adds no approval step. For read-only reviews, consolidate findings before reporting.
+- Group selected changes by responsibility and workflow. Prioritize shared causes that affect multiple callers. The lead agent keeps each shared interface change together with all required caller updates. Delegate parallel edits only after selection and only to non-overlapping areas.
+- Track batch goals, dependencies, and planned checks in the checklist. After each batch, record areas covered, key decisions, relevant source locations, actual check results, remaining work, and the next step.
+- After a pause or context compaction, reconcile the checklist with current files and user instructions. Use the recorded locations to verify assumptions without repeating the initial survey. Resume the next unfinished batch whose prerequisites are met. Revisit completed work only when changes or new evidence could invalidate it.
+- Verify each batch with focused checks before starting dependent work. Fix regressions introduced by the batch and rerun affected checks.
+- Before adding another batch, reassess the combined review effort and regression risk. Defer optional changes whose added benefit no longer justifies the extra work.
+- When practical, finish planned edits and review affected outputs before running expensive final checks. After further edits, rerun only the checks they invalidate unless the impact warrants broader verification.
+- After repeated failures, retry only with new evidence, changed conditions, or a materially different approach. For any blocker, record what would resolve it and defer only the affected work.
+- Adjust the plan as evidence changes. Continue through all unblocked batches without pausing for approval between routine steps.
+
+Account for every in-scope area in the final cross-module review. Distinguish verified changes, review findings, areas needing no changes, and blocked or unverified work. Check the final report against the checklist and include unresolved or partially addressed findings. Stop when no further high-value action is available within scope. If required work remains blocked, report partial completion and what is needed to resume.
+
+## Trace real workflows
+
+Follow entry points through business rules, state reads and writes, and final outputs. Check who calls the affected code. Look for places where a single change requires coordinated edits, invites mistakes, or is hard to test in isolation.
+
+- **System architecture.** Trace key data flows across services, applications, or packages. Check dependency direction, data ownership, and side effects. Look for cycles, callers that bypass public interfaces, and conflicting sources of state. Before moving a boundary, identify any compatibility, isolation, or transaction guarantees it provides.
+- **Module boundaries.** Identify which module owns each rule. Share logic only when the rules should change together. Compare callers before and after consolidation. Keep independent logic separate when sharing it forces callers to coordinate flags, navigate extra layers, or depend on implementation details.
+- **File organization.** Check whether names and paths help readers find the implementation. Use responsibilities and patterns of change to decide what belongs together and what to split. Before moving files, check convention-based routing, automatic discovery, dynamic loading, export paths, and initialization order. Avoid moving files solely because they are long or the directory tree looks uneven.
+- **Variable and symbol names.** Compare definitions and uses for domain terminology, units, boolean meaning, and lifecycle. Prioritize misleading names and keep familiar short names when the context is clear. Distinguish internal identifiers from external fields. Avoid global replacements that could alter serialized keys, configuration options, or public parameters.
+- **User-facing copy.** Check buttons, prompts, errors, accessibility labels, and CLI help against the triggering conditions and actual outcomes. Use product terminology and make the action, result, and available recovery steps clear. For example, report a newly queued job as "Submitted" and reserve "Completed" for a finished job. Preserve machine-readable output, error codes, and protocol values.
+- **Internationalization and translation.** Identify the source catalogs, supported locales, and fallback rules. Check translations against their usage and the project glossary. Distinguish intentional fallback from missing translations. Look for hardcoded text and concatenated fragments, then use the existing localization system for complete messages. Verify placeholders, escaping, plural forms, and date and number formats. Allow word order and plural categories to vary by locale. Identical source text may need separate translations, as with "Open" on a button and "Open" as a status.
+
+## Implement and verify
+
+1. Review recent changes in the affected area when available. Choose the smallest change that meets the user's stated goal. For each optional improvement, compare it with keeping the current implementation. Identify the root cause and affected callers. Use project evidence to show a specific, substantial benefit that outweighs review effort and regression risk. Skip speculative work, purely stylistic edits, and swaps between equally reasonable approaches. If no edits are warranted, briefly explain why.
+2. Separate refactoring from bug fixes and intentional behavior changes. Changing which items a summary counts affects behavior even if the issue surfaced during a copy review. Reproduce suspected defects and check the expected outcome against requirements, established contracts, or existing tests. A newly written failing assertion alone cannot establish a defect. Unless authorized, limit fixes, business rule changes, breaking interface changes, and data migrations to recommendations. If wording is uncertain, keep it, flag the ambiguity, and continue independent work.
+
+   For confirmed defects awaiting authorization, record minimal reproduction steps, expected and actual results, and relevant test helpers in the session notes before removing temporary probes.
+
+3. Establish a baseline with existing tests when feasible. Update references, tests, and relevant documentation together. Start with focused checks and expand based on impact. For important gaps, add behavioral tests using project conventions or compare results for identical inputs before and after the change.
+4. Verify key workflows, failure paths, and the order of side effects from the caller's perspective. Check for stale references after moves or renames. Confirm from test output that the intended cases ran. Correct filters that missed cases, rerun affected checks, and report any relevant skips or gaps. Never weaken assertions or accept snapshot changes in bulk.
+5. For copy and translation changes, distinguish catalog checks, runtime output, and visual inspection. Exercise actual output in affected locales with representative values, relevant branches, and fallbacks. Check layout, truncation, and accessibility where relevant and permitted. Report which checks ran and what remains unverified.
+6. Review the combined diff against the starting state. Consider the contracts, callers, and tests a reviewer must check even when the net line count is small. Ask which interface changes, abstractions, or supporting edits could be omitted while preserving the main benefit. For broad or risky changes, ask an uninvolved subagent for a read-only assessment of that question when feasible and permitted. Simplify your own edits where justified and rerun affected checks.
+7. Check dependency direction, ownership, naming, and behavior across module boundaries. Summarize benefits, required caller updates, actual coverage, remaining risks, and significant changes deferred on cost grounds. Report fixes and other behavior changes separately from structural changes and visible wording changes. For read-only reviews, order findings by impact and include locations, evidence, and concrete recommendations.

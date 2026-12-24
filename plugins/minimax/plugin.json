@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "minimax",
+  "version": "0.1.0",
+  "description": "使用 MiniMax CLI 处理多媒体任务及 H3 视频生成。"
+}

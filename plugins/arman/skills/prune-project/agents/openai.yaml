@@ -1,0 +1,6 @@
+interface:
+  display_name: "Prune Project"
+  short_description: "Simplify docs, source code, and tests without changing behavior"
+
+policy:
+  allow_implicit_invocation: false

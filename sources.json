@@ -1,0 +1,58 @@
+{
+  "community": [
+    {
+      "repo": "vercel-labs/opensrc",
+      "skills": {
+        "opensrc": "skills/opensrc"
+      }
+    },
+    {
+      "repo": "D4Vinci/Scrapling",
+      "skills": {
+        "scrapling-official": "agent-skill/Scrapling-Skill"
+      }
+    },
+    {
+      "repo": "mattpocock/skills",
+      "skills": {
+        "handoff": {
+          "path": "skills/productivity/handoff",
+          "manual": true
+        },
+        "retro": {
+          "path": "skills/engineering/retro",
+          "manual": true
+        }
+      }
+    },
+    {
+      "repo": "slidevjs/slidev",
+      "skills": {
+        "slidev": {
+          "path": "skills/slidev",
+          "manual": true
+        }
+      }
+    }
+  ],
+  "lark": [
+    {
+      "repo": "larksuite/cli",
+      "skills": {
+        "lark-doc": "skills/lark-doc",
+        "lark-shared": "skills/lark-shared",
+        "lark-wiki": "skills/lark-wiki",
+        "lark-whiteboard": "skills/lark-whiteboard",
+        "lark-openapi-explorer": "skills/lark-openapi-explorer"
+      }
+    }
+  ],
+  "minimax": [
+    {
+      "repo": "MiniMax-AI/cli",
+      "skills": {
+        "mmx-cli": "skill"
+      }
+    }
+  ]
+}

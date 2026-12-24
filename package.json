@@ -1,0 +1,16 @@
+{
+  "name": "agent-toolkit",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "check": "node scripts/sync.mjs --check",
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "yaml": "^2.8.2"
+  }
+}

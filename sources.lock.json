@@ -1,0 +1,55 @@
+{
+  "community": {
+    "vercel-labs/opensrc": {
+      "commit": "b51de60867e806da1839b33dd29c29424f12521b",
+      "skills": {
+        "opensrc": "b3224e6f6e3377a1e1ef6d4b475e122ae77002c28410981f44a0c3d1a58c5cdc"
+      },
+      "license": "1c2d9ff87e2d47005f47fb3b73ca92279cc0c7cc825ebc95d8cdde0e48719652"
+    },
+    "D4Vinci/Scrapling": {
+      "commit": "5ada7ab81b4e82423b78b95f71a716182730f8b8",
+      "skills": {
+        "scrapling-official": "b1270b370c9361d6d52af2604724f45a5dcf8d67214045cae151339af695a396"
+      },
+      "license": "56e7bffc15cabc637704b952e1592624315611272637f40874535f7745904444"
+    },
+    "mattpocock/skills": {
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "skills": {
+        "handoff": "d31b929d1607d6746c3c113c3c13d15f392f4794281195c62dedf8a13a6b5ded",
+        "retro": "58d3d23957f4736711556a39045b85492396356553b95400265bbecb7077dc0a"
+      },
+      "license": "67e5c23645b2d2b25598e44eff5510102feb7325e50048edc20d318416d98d61"
+    },
+    "slidevjs/slidev": {
+      "commit": "d6246eaf5087668cffa4756c9efa723a64fe4e96",
+      "skills": {
+        "slidev": "4d1ace170f4814811cb0458089a86e416ffb920ffb80a100c98b6bc8be8c5a26"
+      },
+      "license": "ec22dbfd30236fd29dabb3bd9f083eaae0f3e30c2636bf207128cc7be067d821"
+    }
+  },
+  "lark": {
+    "larksuite/cli": {
+      "commit": "7a60decf4cc4e3de2430c6d44a29734cb7ad72bd",
+      "skills": {
+        "lark-doc": "3a24079a474d00ecbfeab2d848c78a31d5bf7ccb6d55797ce387d00967822c4b",
+        "lark-shared": "e6b9e31428e8b5b09627bdd93c7f7845293926f2b25683c1339967b8882166b7",
+        "lark-wiki": "c7cb215343e17839a3b606cdba5e9894cd6faa85cede58e4021de96c3bb74e5d",
+        "lark-whiteboard": "7f30129719d223b2d95774c0bf052bb639a3eaa5a7826272d72b3eadb72479d9",
+        "lark-openapi-explorer": "c091cce86a0fbca00cfcc53a76fadef1070eee7070ec96e59976121d858906b0"
+      },
+      "license": "d9bdcae70e283d4c32b0b407d11ae8bd462f941689ce8333e751495cdb371732"
+    }
+  },
+  "minimax": {
+    "MiniMax-AI/cli": {
+      "commit": "95de8fee916b1f1ae1d96069b31b9d7be05ed391",
+      "skills": {
+        "mmx-cli": "12da3c92d5e0393cb64274ba2e3a32b39bb70e5e005bd51d190dfa75dece0af2"
+      },
+      "license": null
+    }
+  }
+}

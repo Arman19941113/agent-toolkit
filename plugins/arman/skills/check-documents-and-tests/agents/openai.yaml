@@ -1,0 +1,7 @@
+interface:
+  display_name: "Check Documents and Tests"
+  short_description: "Review repository documentation and tests"
+  default_prompt: "Use $check-documents-and-tests to review this repository's documentation and tests and minimally fix confirmed issues."
+
+policy:
+  allow_implicit_invocation: false
