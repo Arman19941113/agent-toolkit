@@ -1,5 +1,5 @@
 interface:
-  display_name: "提示词复盘"
+  display_name: "Prompt Coach"
   short_description: "从 Codex 对话中找出有效写法和反复出现的歧义，给出改写示例与练习"
   default_prompt: "用 $prompt-coach 复盘当前对话，指出值得保留的写法和最值得改进的一点，给出改写示例和练习。"
 

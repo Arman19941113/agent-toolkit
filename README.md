@@ -4,8 +4,8 @@
 
 | 插件 | 用途 |
 | --- | --- |
-| `arman` | 项目初始化、代码审查、重构和提示词复盘 |
-| `community` | 源码阅读、网页抓取、会话交接、复盘和 Slidev 演示 |
+| `arman` | 个人原创 Skill 集合 |
+| `community` | 社区开源 Skill 集合 |
 | `lark` | 飞书文档、画板、知识库和 OpenAPI |
 | `minimax` | MiniMax 多媒体处理和 H3 视频生成 |
 

@@ -1,5 +1,0 @@
-interface:
-  display_name: "Vp Update Deps"
-
-policy:
-  allow_implicit_invocation: false

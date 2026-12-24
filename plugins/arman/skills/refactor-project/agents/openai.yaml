@@ -1,7 +1,7 @@
 interface:
   display_name: "Refactor Project"
-  short_description: "Refine architecture, file layout, naming, copy, and translations"
-  default_prompt: "Use $refactor-project to review the current project's system and module architecture, file organization, naming, UI copy, and translations. Keep sound implementations unless you can show a specific, substantial benefit from changing them. Verify any edits."
+  short_description: "优化项目架构、模块边界、文件组织、命名、界面文案和翻译"
+  default_prompt: "用 $refactor-project 检查架构、模块职责、文件组织、命名、界面文案和翻译，实施有明确维护收益的改进并验证。"
 
 policy:
   allow_implicit_invocation: false

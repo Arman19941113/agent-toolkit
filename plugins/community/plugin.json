@@ -2,5 +2,5 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "community",
   "version": "0.1.0",
-  "description": "社区工具，支持阅读依赖源码、抓取网页、会话交接、复盘和 Slidev 演示文稿。"
+  "description": "社区开源 Skill 集合。"
 }

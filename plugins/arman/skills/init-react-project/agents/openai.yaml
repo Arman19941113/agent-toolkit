@@ -1,7 +1,7 @@
 interface:
-  display_name: "Initialize a React Project"
-  short_description: "Set up React, Vite+, Tailwind CSS, and Lyra shadcn/ui"
-  default_prompt: "Use $init-react-project to initialize a React project in the current directory and create a Git commit for each stage."
+  display_name: "Init React Project"
+  short_description: "初始化 React 项目，配置 Vite+、Tailwind CSS 和 shadcn/ui 的 Lyra 预设"
+  default_prompt: "用 $init-react-project 在当前空目录初始化 React 项目，分四个阶段验证并分别提交。"
 
 policy:
   allow_implicit_invocation: false

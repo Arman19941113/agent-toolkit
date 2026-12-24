@@ -1,7 +1,0 @@
-interface:
-  display_name: "Git Commit and Push"
-  short_description: "Commit staged Git changes and push to the existing upstream"
-  default_prompt: "Use $git-commit-and-push to generate a commit message from my staged changes, commit them, and push to the existing upstream branch. If no upstream is configured, skip push and report it. Do not stage files or perform code review."
-
-policy:
-  allow_implicit_invocation: false

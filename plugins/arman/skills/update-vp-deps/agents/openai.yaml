@@ -1,0 +1,7 @@
+interface:
+  display_name: "Update Vite+ Dependencies"
+  short_description: "将项目依赖、Vite+、Node.js 和 pnpm 更新到最新的兼容稳定版"
+  default_prompt: "用 $update-vp-deps 将项目依赖、Vite+、Node.js 和 pnpm 升级到最新的兼容稳定版，验证安装、测试和构建。"
+
+policy:
+  allow_implicit_invocation: false

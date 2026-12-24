@@ -1,6 +1,7 @@
 interface:
   display_name: "Prune Project"
-  short_description: "Simplify docs, source code, and tests without changing behavior"
+  short_description: "清理源码、文档和测试中的冗余内容，保留现有行为和测试覆盖"
+  default_prompt: "用 $prune-project 精简源码、文档和测试，移除冗余代码和不必要的抽象，验证行为和测试覆盖保持不变。"
 
 policy:
   allow_implicit_invocation: false

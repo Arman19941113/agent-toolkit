@@ -1,0 +1,7 @@
+interface:
+  display_name: "Git Commit"
+  short_description: "默认仅提交已暂存的更改，按要求推送，未跟踪上游时自动建立追踪"
+  default_prompt: "用 $git-commit 根据已暂存的更改生成提交信息并提交。"
+
+policy:
+  allow_implicit_invocation: false

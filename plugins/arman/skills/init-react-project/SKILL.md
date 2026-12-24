@@ -3,7 +3,7 @@ name: init-react-project
 description: Only when the user explicitly invokes $init-react-project, initialize a minimal React + TypeScript project in the current empty directory, configure Vite+, Tailwind CSS, shadcn/ui with the Lyra preset and Button, and create a Git commit for each stage.
 ---
 
-# Initialize a React Project
+# Init React Project
 
 Create a buildable React project in the current directory with four separate commits.
 
@@ -12,16 +12,16 @@ Create a buildable React project in the current directory with four separate com
 - Explicit invocation of this skill authorizes the dependency downloads listed below, `git init`, `git add --all`, and four `git commit` operations. It does not authorize installing `vp` globally, changing global Git configuration, or pushing to a remote.
 - Use the active Node.js, pnpm, and Vite+ versions without switching or pinning them. Let pnpm resolve package requests using its defaults. Preserve generated dependency ranges and the lockfile.
 - If scaffolding or migration adds a Node.js or pnpm version pin in `packageManager`, `devEngines`, `.node-version`, or `.nvmrc`, remove that pin before continuing.
-- Before applying create-vite, Vite+, Tailwind CSS, or shadcn/ui, consult the official documentation to verify the required commands, options, and configuration for the resolved version. Retrieve only relevant sections, reuse findings across stages and agents, and limit follow-up queries to unresolved questions.
+- Verify commands, flags, and configuration against the official documentation for the resolved versions of create-vite, Vite+, Tailwind CSS, and shadcn/ui.
 - If a tool is incompatible, stop and report its version and the specific conflict. Preserve the React Compiler template, Lyra preset, and four commit boundaries.
-- Commit each stage only after its validation succeeds. Stop on failure and do not commit an incomplete stage.
+- Validate each stage before committing it. For stages 2–4, run `vp check --fix`, `vp check`, and `vp build` in order. Only after all three succeed, run `git add --all` and `git commit -m` with the stage's message. Stop on failure before proceeding to the next stage.
 
 ## Preflight
 
 Complete these checks before creating project files:
 
 - Confirm that the current directory is empty, including hidden files, and outside any existing Git working tree.
-- Confirm that `node`, `pnpm`, `git`, `vp`, and `ctx7` are available. If `vp` is missing, stop and ask the user to install it following the official documentation. Report any other missing prerequisite and stop.
+- Confirm that `node`, `pnpm`, `git`, and `vp` are available. Report any missing tool and stop. For a missing `vp`, point the user to the official installation instructions.
 - Before invoking `pnpm` or a wrapper that uses it, inspect the user-level pnpm store configuration and sandbox access through read-only checks without invoking those commands. Request elevated permissions if access is unavailable or uncertain; never create a repository-local `.pnpm-store/`.
 - Record the active versions with `node --version`, `pnpm --version`, and `vp --version`. Verify that Node.js can run the selected CLIs and that Git has a usable author and committer identity. Report any unmet requirement without changing global configuration.
 - Check the template and flags below with `pnpm create vite --help`, `vp help migrate`, `pnpm dlx shadcn init --help`, and `pnpm dlx shadcn add --help`.
@@ -120,20 +120,11 @@ Create `.vscode/settings.json`:
 
 Replace the template `README.md` with a short guide to `vp install`, `pnpm run dev`, `pnpm run check`, and `pnpm run build`. Point to `vite.config.ts` for lint and formatting settings. Confirm the scripts match `package.json` and all documented files exist after migration.
 
-Install dependencies, validate, and commit:
-
-```bash
-vp install
-vp check --fix
-vp check
-vp build
-git add --all
-git commit -m 'chore: configure Vite+'
-```
+Run `vp install`, then validate and commit with `chore: configure Vite+`.
 
 ## Stage 3: Configure Tailwind CSS
 
-Follow the latest official Vite integration instructions and run:
+Install Tailwind CSS and its Vite plugin.
 
 ```bash
 vp add tailwindcss @tailwindcss/vite
@@ -146,15 +137,7 @@ vp add tailwindcss @tailwindcss/vite
 @import "tailwindcss";
 ```
 
-Validate and commit:
-
-```bash
-vp check --fix
-vp check
-vp build
-git add --all
-git commit -m 'feat: configure Tailwind CSS'
-```
+Validate and commit with `feat: configure Tailwind CSS`.
 
 ## Stage 4: Configure shadcn/ui
 
@@ -173,15 +156,7 @@ pnpm dlx shadcn add button --yes
 
 Confirm that `components.json` uses the Lyra style and that `src/lib/utils.ts` and `src/components/ui/button.tsx` exist. Do not rewrite `App.tsx` to add a demo.
 
-Validate and commit:
-
-```bash
-vp check --fix
-vp check
-vp build
-git add --all
-git commit -m 'feat: configure shadcn/ui'
-```
+Validate and commit with `feat: configure shadcn/ui`.
 
 ## Completion
 
