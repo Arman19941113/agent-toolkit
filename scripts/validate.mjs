@@ -11,52 +11,48 @@ export const readJSON = file => JSON.parse(readFileSync(file, 'utf8'))
 const repoPattern = /^[\w-][\w.-]*\/[\w-][\w.-]*$/
 const namePattern = /^[a-z0-9][a-z0-9-]*$/
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  validate(root, readJSON(join(root, 'sources.json')), readJSON(join(root, 'sources.lock.json')))
-}
+if (process.argv[1] === fileURLToPath(import.meta.url)) validate(root)
 
-export function validate(dir, sources, lock) {
-  checkSources(sources)
+export function validate(dir) {
+  const sources = readSources(dir)
+  const lock = readJSON(join(dir, 'sources.lock.json'))
   const market = readJSON(join(dir, '.agents/plugins/marketplace.json'))
-  const expected = ['arman', ...Object.keys(sources)].sort()
   assert.equal(market.name, 'agent-toolkit')
-  assert.deepEqual(market.plugins.map(p => p.name).sort(), expected)
+  assert.deepEqual(market.plugins.map(p => p.name).sort(), ['community', 'personal'])
   assert.deepEqual(Object.keys(lock).sort(), Object.keys(sources).sort())
+
   const names = new Set()
   let count = 0
   for (const {name, source} of market.plugins) {
     assert.deepEqual(source, {source: 'local', path: './plugins/' + name})
     const plugin = join(dir, source.path)
-    manifest(plugin, name)
+    manifest(plugin)
     const skills = join(plugin, 'skills')
     const top = existsSync(skills) ? entries(skills) : []
-    const manual = new Set()
-    if (name === 'arman') assert(top.length, '缺少原创 Skill')
-    else {
-      const repos = sources[name]
-      assert.deepEqual(top, repos.flatMap(s => Object.keys(s.skills)).sort())
-      assert.deepEqual(Object.keys(lock[name]).sort(), repos.map(s => s.repo).sort())
-      for (const {repo, skills} of repos) {
-        for (const [skill, spec] of Object.entries(skills)) {
-          if (spec.manual) manual.add(skill)
+    if (name === 'personal') {
+      assert(top.length, '缺少原创 Skill')
+      for (const item of top) validateSkill(join(skills, item), false, names)
+    } else {
+      assert.deepEqual(top, Object.values(sources).flatMap(Object.keys).sort())
+      for (const [repo, specs] of Object.entries(sources)) {
+        assert.match(lock[repo].commit, /^[a-f0-9]{40}$/)
+        assert.deepEqual(Object.keys(lock[repo].skills).sort(), Object.keys(specs).sort())
+        for (const [item, spec] of Object.entries(specs)) {
+          validateSkill(join(skills, item), spec.manual, names)
         }
-        const record = lock[name][repo]
-        assert.match(record.commit, /^[a-f0-9]{40}$/)
-        assert.deepEqual(Object.keys(record.skills).sort(), Object.keys(skills).sort())
       }
-      for (const [path, hash] of managed(lock[name])) {
+      for (const [path, hash] of managed(lock)) {
         assert.equal(digest(join(plugin, path)), hash, '本地内容已修改 ' + path)
       }
     }
-    for (const item of top) validateSkill(join(skills, item), manual.has(item), names)
     count += top.length
   }
-  console.log('校验通过，' + expected.length + ' 个插件，' + names.size + ' 个 Skill，' + count + ' 个一级入口')
+  console.log('校验通过，' + market.plugins.length + ' 个插件，' + names.size + ' 个 Skill，' + count + ' 个一级入口')
 }
 
-export function manifest(plugin, name) {
+export function manifest(plugin) {
   const data = readJSON(join(plugin, 'plugin.json'))
-  assert.equal(data.name, name)
+  assert.equal(data.name, basename(plugin))
   assert.match(data.version, /^\d+\.\d+\.\d+$/)
   return data
 }
@@ -81,30 +77,30 @@ export function skillPath(spec) {
   return typeof spec === 'string' ? spec : spec.path
 }
 
-export function checkSources(sources) {
-  const seen = new Set()
-  for (const [plugin, repos] of Object.entries(sources)) {
-    assert.match(plugin, namePattern)
-    assert.notEqual(plugin, 'arman', '不允许同步原创插件')
-    for (const {repo, skills} of repos) {
-      assert.match(repo, repoPattern)
-      assert(!seen.has(repo), '来源重复 ' + repo)
-      seen.add(repo)
-      for (const [name, spec] of Object.entries(skills)) {
-        assert.match(name, namePattern)
-        if (typeof spec !== 'string') {
-          assert.equal(typeof spec?.manual, 'boolean', 'manual 必须为布尔值 ' + name)
-        }
-        const path = skillPath(spec)
-        assert.equal(typeof path, 'string', '缺少路径 ' + name)
-        for (const part of path.split('/')) assert.match(part, /^[\w-][\w.-]*$/)
+export function readSources(dir) {
+  const text = readFileSync(join(dir, 'sources.json'), 'utf8')
+  const sources = JSON.parse(text)
+  // JSON.parse 会静默覆盖重复键，可能把同一仓库的其他 Skill 误判为已移除。
+  parse(text, {schema: 'json'})
+  assert(sources && typeof sources === 'object' && !Array.isArray(sources), '来源清单必须是仓库映射')
+  for (const [repo, skills] of Object.entries(sources)) {
+    assert.match(repo, repoPattern)
+    assert(skills && typeof skills === 'object' && !Array.isArray(skills), '缺少 Skill 映射 ' + repo)
+    for (const [name, spec] of Object.entries(skills)) {
+      assert.match(name, namePattern)
+      if (typeof spec !== 'string') {
+        assert.equal(typeof spec?.manual, 'boolean', 'manual 必须为布尔值 ' + name)
       }
+      const path = skillPath(spec)
+      assert.equal(typeof path, 'string', '缺少路径 ' + name)
+      for (const part of path.split('/')) assert.match(part, /^[\w-][\w.-]*$/)
     }
   }
+  return sources
 }
 
 // 仅允许锁文件中记录过的受管目录参与替换和删除。
-export function managed(records = {}) {
+export function managed(records) {
   const paths = new Map()
   for (const [repo, record] of Object.entries(records)) {
     assert.match(repo, repoPattern)

@@ -1,6 +1,0 @@
-{
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "arman",
-  "version": "0.1.2",
-  "description": "个人原创 Skill 集合。"
-}

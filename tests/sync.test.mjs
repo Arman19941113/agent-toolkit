@@ -9,7 +9,7 @@ import { digest, readJSON, validate } from '../scripts/validate.mjs'
 
 test('同步保留原创内容，强制手动策略，按内容更新版本并清除上游已删文件', t => {
   const dir = fixture(t)
-  const author = digest(join(dir, 'plugins/arman'))
+  const author = digest(join(dir, 'plugins/personal'))
   sync(dir, {}, upstream)
   const yaml = name => parse(readFileSync(join(dir, 'plugins/community/skills', name, 'agents/openai.yaml'), 'utf8'))
   assert.equal(yaml('one').interface.display_name, 'Original')
@@ -25,9 +25,9 @@ test('同步保留原创内容，强制手动策略，按内容更新版本并�
   }
   sync(dir, {check: true}, update)
   assert.equal(digest(dir), before)
-  sync(dir, {plugin: 'community'}, update)
+  sync(dir, {}, update)
   assert.equal(readJSON(join(dir, 'plugins/community/plugin.json')).version, '0.1.1')
-  assert.equal(digest(join(dir, 'plugins/arman')), author)
+  assert.equal(digest(join(dir, 'plugins/personal')), author)
   assert.equal(digest(join(dir, 'plugins/community/skills/one/old.md')), null)
   sync(dir, {locked: true}, (path, repo, paths, ref) => {
     assert.equal(ref, (repo === 'user/one' ? 'c' : 'a').repeat(40))
@@ -37,41 +37,42 @@ test('同步保留原创内容，强制手动策略，按内容更新版本并�
 })
 
 test('同一上游的 Skill 可分别限制手动调用或沿用上游，切换策略可逆', t => {
-  const dir = fixture(t, {community: ['one']})
+  const dir = fixture(t, ['one'])
   const sources = readJSON(join(dir, 'sources.json'))
-  const skills = sources.community[0].skills
+  const skills = sources['user/one']
   skills.two = 'two'
   const run = () => {
-    put(dir, 'sources.json', JSON.stringify(sources))
     sync(dir, {}, (path, repo, paths) => {
       assert.deepEqual(paths, ['one', 'two'])
       put(path, 'two/SKILL.md', skill('two'))
       return upstream(path, repo)
     })
-    validate(dir, sources, readJSON(join(dir, 'sources.lock.json')))
+    validate(dir)
   }
   const policy = name => join(dir, 'plugins/community/skills', name, 'agents/openai.yaml')
+  put(dir, 'sources.json', JSON.stringify(sources))
   run()
   assert.equal(parse(readFileSync(policy('one'), 'utf8')).policy.allow_implicit_invocation, false)
   assert(!fs.existsSync(policy('two')))
   skills.one = 'one'
   skills.two = {path: 'two', manual: true}
-  assert.throws(() => validate(dir, sources, readJSON(join(dir, 'sources.lock.json'))), /openai.yaml|手动调用/)
+  put(dir, 'sources.json', JSON.stringify(sources))
+  assert.throws(() => validate(dir), /openai.yaml|手动调用/)
   run()
   assert.equal(parse(readFileSync(policy('one'), 'utf8')).policy.allow_implicit_invocation, true)
   assert.equal(parse(readFileSync(policy('two'), 'utf8')).policy.allow_implicit_invocation, false)
   assert.equal(readJSON(join(dir, 'plugins/community/plugin.json')).version, '0.1.1')
 })
 
-test('arman 允许不同 Skill 分别使用手动、自动和默认调用策略', t => {
+test('personal 允许不同 Skill 分别使用手动、自动和默认调用策略', t => {
   const dir = fixture(t)
-  put(dir, 'plugins/arman/skills/auto/SKILL.md', skill('auto'))
-  put(dir, 'plugins/arman/skills/auto/agents/openai.yaml', 'policy:\n  allow_implicit_invocation: true\n')
-  put(dir, 'plugins/arman/skills/default/SKILL.md', skill('default'))
-  const before = digest(join(dir, 'plugins/arman'))
+  put(dir, 'plugins/personal/skills/auto/SKILL.md', skill('auto'))
+  put(dir, 'plugins/personal/skills/auto/agents/openai.yaml', 'policy:\n  allow_implicit_invocation: true\n')
+  put(dir, 'plugins/personal/skills/default/SKILL.md', skill('default'))
+  const before = digest(join(dir, 'plugins/personal'))
   sync(dir, {}, upstream)
-  validate(dir, readJSON(join(dir, 'sources.json')), readJSON(join(dir, 'sources.lock.json')))
-  assert.equal(digest(join(dir, 'plugins/arman')), before)
+  validate(dir)
+  assert.equal(digest(join(dir, 'plugins/personal')), before)
 })
 
 test('后续上游缺文件时不写入先前的更新', t => {
@@ -87,7 +88,7 @@ test('后续上游缺文件时不写入先前的更新', t => {
   assert.equal(digest(dir), before)
 })
 
-test('拒绝覆盖本地修改或同步原创插件', t => {
+test('拒绝覆盖本地修改', t => {
   const dir = fixture(t)
   sync(dir, {}, upstream)
   appendFileSync(join(dir, 'plugins/community/skills/one/SKILL.md'), 'local')
@@ -98,31 +99,32 @@ test('拒绝覆盖本地修改或同步原创插件', t => {
     put(path, 'one/new.md', 'update')
     return upstream(path, repo)
   }), /本地内容已修改/)
-  assert.throws(() => sync(dir, {plugin: 'arman'}, upstream), /未管理/)
+  assert.throws(() => sync(dir, {locked: true}, upstream), /本地内容已修改/)
   assert.equal(digest(dir), before)
 })
 
-test('MiniMax 保留嵌套 H3，不提供独立入口', t => {
+test('社区插件收录 MiniMax，保留嵌套 H3，不提供独立入口', () => {
   const repo = join(import.meta.dirname, '..')
-  const mapping = readJSON(join(repo, 'sources.json')).minimax
-  if (!mapping?.some(s => s.repo === 'MiniMax-AI/cli')) return t.skip('未收录 MiniMax')
-  assert(!mapping.some(source => 'mmx-h3-video' in source.skills))
-  const skills = join(repo, 'plugins/minimax/skills')
+  const mapping = readJSON(join(repo, 'sources.json'))
+  assert.equal(mapping['MiniMax-AI/cli']['mmx-cli'], 'skill')
+  assert(!Object.values(mapping).some(skills => 'mmx-h3-video' in skills))
+  const skills = join(repo, 'plugins/community/skills')
   assert(fs.existsSync(join(skills, 'mmx-cli/h3-video/SKILL.md')))
+  assert(fs.existsSync(join(skills, 'mmx-cli/h3-video/references/h3-video.md')))
   assert.equal(digest(join(skills, 'mmx-h3-video')), null)
 })
 
 test('移除条目只清理对应的受管目录，预览和锁定检查不删除', t => {
   const dir = fixture(t)
   const sources = readJSON(join(dir, 'sources.json'))
-  sources.community[0].skills.extra = 'extra'
+  sources['user/one'].extra = 'extra'
   put(dir, 'sources.json', JSON.stringify(sources))
   sync(dir, {}, (path, repo) => {
     if (repo === 'user/one') put(path, 'extra/SKILL.md', skill('extra'))
     return upstream(path, repo)
   })
-  delete sources.community[0].skills.extra
-  sources.community.pop()
+  delete sources['user/one'].extra
+  delete sources['user/two']
   put(dir, 'sources.json', JSON.stringify(sources))
   put(dir, 'plugins/community/skills/unmanaged/notes.md', 'local')
   const before = digest(dir)
@@ -136,8 +138,8 @@ test('移除条目只清理对应的受管目录，预览和锁定检查不删�
   assert.deepEqual(fs.readdirSync(join(plugin, 'licenses/user')), ['one'])
   assert.equal(readJSON(join(plugin, 'plugin.json')).version, '0.1.1')
   const lock = readJSON(join(dir, 'sources.lock.json'))
-  assert.deepEqual(Object.keys(lock.community), ['user/one'])
-  assert.deepEqual(Object.keys(lock.community['user/one'].skills), ['one'])
+  assert.deepEqual(Object.keys(lock), ['user/one'])
+  assert.deepEqual(Object.keys(lock['user/one'].skills), ['one'])
 })
 
 test('移除来源时遇到本地修改则停止', t => {
@@ -150,19 +152,28 @@ test('移除来源时遇到本地修改则停止', t => {
   assert.equal(digest(dir), before)
 })
 
-test('单插件同步不读取无关插件内容，也不覆盖同步期间的原创编辑', t => {
-  const dir = fixture(t, {community: ['one'], lark: ['two']})
+test('来源清单格式错误时不清理现有目录', t => {
+  const dir = fixture(t)
   sync(dir, {}, upstream)
-  put(dir, 'plugins/lark/skills/two/notes.md', 'local')
-  const before = digest(join(dir, 'plugins/lark'))
-  sync(dir, {plugin: 'community'}, (path, repo) => {
-    assert.equal(repo, 'user/one')
-    put(dir, 'plugins/arman/skills/mine/notes.md', 'edit')
+  const before = digest(join(dir, 'plugins'))
+  put(dir, 'sources.json', '{"user/one":{"one":"one"},"user/one":{"two":"two"}}')
+  assert.throws(() => sync(dir, {}, upstream), {code: 'DUPLICATE_KEY'})
+  for (const invalid of [[], {personal: {}}, {'user/one': []}, {'user/one': {one: '../personal'}}]) {
+    put(dir, 'sources.json', JSON.stringify(invalid))
+    assert.throws(() => sync(dir, {}, upstream), assert.AssertionError)
+    assert.equal(digest(join(dir, 'plugins')), before)
+  }
+})
+
+test('同步期间不覆盖原创编辑', t => {
+  const dir = fixture(t, ['one'])
+  sync(dir, {}, upstream)
+  sync(dir, {}, (path, repo) => {
+    put(dir, 'plugins/personal/skills/mine/notes.md', 'edit')
     put(path, 'one/new.md', 'update')
     return upstream(path, repo)
   })
-  assert.equal(digest(join(dir, 'plugins/lark')), before)
-  assert.equal(readFileSync(join(dir, 'plugins/arman/skills/mine/notes.md'), 'utf8'), 'edit')
+  assert.equal(readFileSync(join(dir, 'plugins/personal/skills/mine/notes.md'), 'utf8'), 'edit')
   assert.equal(readFileSync(join(dir, 'plugins/community/skills/one/new.md'), 'utf8'), 'update')
 })
 
@@ -185,24 +196,22 @@ test('写入锁文件失败时回滚已安装和已移除的目录及版本', t 
 
 function removeSecondSource(dir) {
   const sources = readJSON(join(dir, 'sources.json'))
-  sources.community.pop()
+  delete sources['user/two']
   put(dir, 'sources.json', JSON.stringify(sources))
 }
 
-function fixture(t, groups = {community: ['one', 'two']}) {
+function fixture(t, names = ['one', 'two']) {
   const dir = mkdtempSync(join(tmpdir(), 'toolkit-test-'))
   t.after(() => rmSync(dir, {recursive: true, force: true}))
-  const plugins = ['arman', ...Object.keys(groups)].map(name => {
+  const plugins = ['personal', 'community'].map(name => {
     put(dir, 'plugins/' + name + '/plugin.json', JSON.stringify({name, version: '0.1.0'}))
     return {name, source: {source: 'local', path: './plugins/' + name}}
   })
   put(dir, '.agents/plugins/marketplace.json', JSON.stringify({name: 'agent-toolkit', plugins}))
-  put(dir, 'plugins/arman/skills/mine/SKILL.md', skill('mine'))
-  put(dir, 'plugins/arman/skills/mine/agents/openai.yaml', 'policy:\n  allow_implicit_invocation: false\n')
+  put(dir, 'plugins/personal/skills/mine/SKILL.md', skill('mine'))
+  put(dir, 'plugins/personal/skills/mine/agents/openai.yaml', 'policy:\n  allow_implicit_invocation: false\n')
   const sources = {}
-  for (const [plugin, names] of Object.entries(groups)) {
-    sources[plugin] = names.map(name => ({repo: 'user/' + name, skills: {[name]: {path: name, manual: true}}}))
-  }
+  for (const name of names) sources['user/' + name] = {[name]: {path: name, manual: true}}
   put(dir, 'sources.json', JSON.stringify(sources))
   return dir
 }

@@ -6,60 +6,50 @@ import { fileURLToPath } from 'node:url'
 import { parseArgs, isDeepStrictEqual } from 'node:util'
 import { parseDocument } from 'yaml'
 import { checkout } from './github.mjs'
-import { checkSources, digest, managed, manifest, readJSON, root, skillDirs, skillPath, validateSkill } from './validate.mjs'
+import { digest, managed, manifest, readJSON, readSources, root, skillDirs, skillPath, validateSkill } from './validate.mjs'
+
+const community = 'plugins/community'
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const {values} = parseArgs({ options: {
-    check: {type: 'boolean'}, plugin: {type: 'string'}, locked: {type: 'boolean'},
+    check: {type: 'boolean'}, locked: {type: 'boolean'},
   }})
   sync(root, values)
 }
 
-export function sync(dir, options = {}, fetch = checkout) {
-  const sources = readJSON(join(dir, 'sources.json'))
-  if (options.plugin) assert(Object.hasOwn(sources, options.plugin), '未管理的插件 ' + options.plugin)
-  const selected = options.plugin ? {[options.plugin]: sources[options.plugin]} : sources
-  checkSources(selected)
+export function sync(dir, {check, locked} = {}, fetch = checkout) {
+  const sources = readSources(dir)
+  const data = manifest(join(dir, community))
   const lockPath = join(dir, 'sources.lock.json')
-  const previous = existsSync(lockPath) ? readJSON(lockPath) : {}
-  for (const plugin of Object.keys(previous)) {
-    assert(Object.hasOwn(sources, plugin) || options.plugin, '清空插件请将来源设为 []：' + plugin)
-  }
-  const lock = {...previous}
-  const temp = mkdtempSync(join(options.check ? tmpdir() : dir, '.sync-'))
-  const changes = []
-  const names = new Set()
+  const hasLock = existsSync(lockPath)
+  const previous = hasLock ? readJSON(lockPath) : {}
+  const before = managed(previous)
+  const temp = mkdtempSync(join(check ? tmpdir() : dir, '.sync-'))
   try {
-    for (const [plugin, repos] of Object.entries(selected)) {
-      const base = join('plugins', plugin)
-      const data = manifest(join(dir, base), plugin)
-      const records = stagePlugin(temp, base, repos, previous[plugin], names, options.locked, fetch)
-      if (options.locked) assert.deepEqual(records, previous[plugin], '无法重现锁定内容 ' + plugin)
-      lock[plugin] = records
-      const before = managed(previous[plugin])
-      const after = managed(records)
-      const start = changes.length
-      for (const path of new Set([...before.keys(), ...after.keys()])) {
-        const relative = join(base, path)
-        if (options.locked) assert.equal(digest(join(dir, relative)), before.get(path), '本地内容已修改 ' + relative)
-        if (before.get(path) === after.get(path)) continue
-        changes.push({path: relative, hash: before.get(path) ?? null, remove: !after.has(path)})
-      }
-      if (changes.length > start && previous[plugin]) {
-        const path = join(base, 'plugin.json')
-        const version = data.version.replace(/\d+$/, n => String(Number(n) + 1))
-        writeJSON(join(temp, path), {...data, version})
-        changes.push({path, json: data})
-      }
+    const lock = stageSources(temp, sources, previous, locked, fetch)
+    if (locked) assert.deepEqual(lock, previous, '无法重现锁定内容')
+    const after = managed(lock)
+    const changes = []
+    for (const path of new Set([...before.keys(), ...after.keys()])) {
+      const relative = join(community, path)
+      if (locked) assert.equal(digest(join(dir, relative)), before.get(path), '本地内容已修改 ' + relative)
+      if (before.get(path) === after.get(path)) continue
+      changes.push({path: relative, hash: before.get(path) ?? null, remove: !after.has(path)})
+    }
+    if (changes.length && hasLock) {
+      const path = join(community, 'plugin.json')
+      const version = data.version.replace(/\d+$/, n => String(Number(n) + 1))
+      writeJSON(join(temp, path), {...data, version})
+      changes.push({path, json: data})
     }
     if (!isDeepStrictEqual(lock, previous)) {
       writeJSON(join(temp, 'sources.lock.json'), lock)
       changes.push({path: 'sources.lock.json', json: previous})
     }
     if (!changes.length) return console.log('无需更新')
-    assert.deepEqual(readJSON(join(dir, 'sources.json')), sources, '同步期间来源清单已变化')
-    verifyChanges(dir, changes, options.check)
-    if (!options.check) {
+    assert.deepEqual(readSources(dir), sources, '同步期间来源清单已变化')
+    verifyChanges(dir, changes, check)
+    if (!check) {
       install(dir, temp, changes)
       console.log('同步完成')
     }
@@ -68,17 +58,17 @@ export function sync(dir, options = {}, fetch = checkout) {
   }
 }
 
-function stagePlugin(temp, base, repos, previous, names, locked, fetch) {
+function stageSources(temp, sources, previous, locked, fetch) {
+  const names = new Set()
   const records = {}
-  for (const source of repos) {
-    const {repo, skills} = source
-    const old = previous?.[repo]
+  for (const [repo, skills] of Object.entries(sources)) {
+    const old = previous[repo]
     const ref = locked ? old?.commit : 'HEAD'
     if (locked) assert.match(ref, /^[a-f0-9]{40}$/)
     const upstream = join(temp, 'github', repo)
     const commit = fetch(upstream, repo, Object.values(skills).map(skillPath), ref)
     assert.match(commit, /^[a-f0-9]{40}$/)
-    const next = stageRepo(join(temp, base), upstream, source, names)
+    const next = stageRepo(join(temp, community), upstream, repo, skills, names)
     assert(!old?.license || next.license, '上游许可证消失 ' + repo)
     // 忽略未改变选定内容的上游提交。
     const unchanged = old && old.license === next.license && isDeepStrictEqual(old.skills, next.skills)
@@ -87,7 +77,7 @@ function stagePlugin(temp, base, repos, previous, names, locked, fetch) {
   return records
 }
 
-function stageRepo(base, upstream, {repo, skills}, names) {
+function stageRepo(base, upstream, repo, skills, names) {
   const hashes = {}
   for (const [name, spec] of Object.entries(skills)) {
     let src = upstream

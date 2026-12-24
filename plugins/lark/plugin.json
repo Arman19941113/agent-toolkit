@@ -1,6 +1,0 @@
-{
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "lark",
-  "version": "0.1.0",
-  "description": "使用 Lark CLI 操作飞书云文档、画板和知识库。"
-}
