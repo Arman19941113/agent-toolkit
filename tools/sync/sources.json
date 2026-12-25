@@ -15,14 +15,14 @@
     "interface": {
       "display_name": "MiniMax CLI",
       "short_description": "用 MiniMax CLI 生成文本、图像、语音和视频，支持音频转写和网页搜索",
-      "default_prompt": "用 $mmx-cli 将我提供的录音转写为文字，再整理出讨论要点和待办事项。"
+      "default_prompt": "用 $mmx-cli 转写我提供的会议录音，整理讨论要点并列出待办事项。"
     },
     "nested": {
       "mmx-h3-video": {
         "interface": {
           "display_name": "MiniMax H3 Video",
           "short_description": "用 MiniMax H3 根据文字或参考素材生成视频，跟踪进度并下载成片",
-          "default_prompt": "用 $mmx-h3-video 根据我提供的参考图和场景描述优化视频提示词，检查素材是否符合 MiniMax H3 的要求，确认后再生成并下载视频。"
+          "default_prompt": "用 $mmx-h3-video 检查我提供的参考图是否符合 MiniMax H3 的要求，结合场景描述优化视频提示词，等我确认后再生成并下载视频。"
         }
       }
     }
@@ -32,8 +32,8 @@
     "path": "skills/opensrc",
     "interface": {
       "display_name": "Opensrc",
-      "short_description": "用 opensrc 获取依赖包对应版本的源码，追踪函数调用和内部实现",
-      "default_prompt": "用 $opensrc 获取当前项目所用版本的依赖源码，追踪指定函数的调用过程，并标出关键文件和行号。"
+      "short_description": "用 opensrc 按版本获取依赖源码，追踪函数调用并分析内部实现",
+      "default_prompt": "用 $opensrc 获取 zod@3.22.0 的源码，追踪 parse 方法如何校验输入并处理错误，标出关键文件和行号。"
     }
   },
   "retro": {
@@ -42,8 +42,8 @@
     "manual": true,
     "interface": {
       "display_name": "Retro",
-      "short_description": "复盘编程会话，找出返工原因，提出改进项目指引、工具和自动检查的建议",
-      "default_prompt": "用 $retro 复盘这次编程会话，找出最耗时或反复出错的环节，说明哪些项目指引或自动检查可以避免这些问题。"
+      "short_description": "复盘编程会话，分析返工原因和工具调用效率，提出改进建议",
+      "default_prompt": "用 $retro 复盘这次编程会话，找出返工原因和低效的工具调用，按问题严重程度列出改进项目指引、工具和自动检查的建议。"
     }
   },
   "scrapling-official": {
@@ -52,7 +52,7 @@
     "interface": {
       "display_name": "Scrapling",
       "short_description": "用 Scrapling 抓取静态和动态网页，提取结构化数据",
-      "default_prompt": "用 $scrapling-official 从我提供的网页中提取文章标题、链接和发布日期，整理成表格。"
+      "default_prompt": "用 $scrapling-official 从我提供的文章列表页提取本页每篇文章的标题、链接和发布日期，整理成表格。"
     }
   },
   "slidev": {

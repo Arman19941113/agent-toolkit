@@ -1,7 +1,7 @@
 interface:
   display_name: "Prompt Coach"
-  short_description: "复盘 Codex 对话中的提示词，找出有效写法和常见歧义，给出改写示例与练习"
-  default_prompt: "用 $prompt-coach 复盘当前 Codex 对话，指出值得保留的写法和最值得改进的一点，给出改写示例和练习。"
+  short_description: "复盘 Codex 对话中的用户提示词，找出最值得改进的写作习惯，提供改写示例和练习"
+  default_prompt: "用 $prompt-coach 复盘我在当前 Codex 对话中的提示词，指出值得保留的写法和最值得改进的一个习惯，给出改写示例和练习。"
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"
 

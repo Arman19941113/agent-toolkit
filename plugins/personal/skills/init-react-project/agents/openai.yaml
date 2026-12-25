@@ -1,7 +1,7 @@
 interface:
   display_name: "Init React Project"
   short_description: "初始化 React + TypeScript 项目，配置 Vite+、Tailwind CSS 和 shadcn/ui"
-  default_prompt: "用 $init-react-project 在当前空目录初始化 React + TypeScript 项目，配置 Vite+、Tailwind CSS 和 shadcn/ui 的 Lyra 预设，分四个阶段验证并分别提交。"
+  default_prompt: "用 $init-react-project 在当前空目录初始化 React + TypeScript 项目，配置 Vite+、Tailwind CSS 和 shadcn/ui（Lyra 预设），分四个阶段执行，每阶段验证通过后单独提交到 Git。"
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"
 

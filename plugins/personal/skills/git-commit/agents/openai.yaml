@@ -1,7 +1,7 @@
 interface:
   display_name: "Git Commit"
-  short_description: "默认仅提交 Git 暂存区中的更改，按要求推送并在需要时设置上游分支"
-  default_prompt: "用 $git-commit 根据 Git 暂存区中的更改生成提交信息并提交。"
+  short_description: "仅提交 Git 已暂存的更改，按需推送并自动设置缺失的上游分支"
+  default_prompt: "用 $git-commit 根据 Git 暂存区中的更改生成提交信息并在本地提交。"
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"
 

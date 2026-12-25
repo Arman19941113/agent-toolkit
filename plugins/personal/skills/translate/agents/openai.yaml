@@ -1,7 +1,7 @@
 interface:
   display_name: "Translate"
-  short_description: "中英双向翻译、词汇释义与英文润色，提供标准和口语化表达"
-  default_prompt: "用 $translate 介绍“爱”在英语中的常见表达，并给出中英对照例句。"
+  short_description: "中英互译、词汇释义与英文润色，提供标准和口语化的美式英语表达"
+  default_prompt: "用 $translate 把“你周末有什么安排？”译成美式英语，分别给出标准和口语化的说法。"
   icon_small: "./assets/icon.png"
   icon_large: "./assets/icon.png"
 

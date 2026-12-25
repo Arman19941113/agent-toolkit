@@ -1,7 +1,7 @@
 interface:
   display_name: "Retro"
-  short_description: "复盘编程会话，找出返工原因，提出改进项目指引、工具和自动检查的建议"
-  default_prompt: 用 $retro 复盘这次编程会话，找出最耗时或反复出错的环节，说明哪些项目指引或自动检查可以避免这些问题。
+  short_description: "复盘编程会话，分析返工原因和工具调用效率，提出改进建议"
+  default_prompt: 用 $retro 复盘这次编程会话，找出返工原因和低效的工具调用，按问题严重程度列出改进项目指引、工具和自动检查的建议。
   icon_small: ./assets/icon.svg
   icon_large: ./assets/icon.svg
 policy:

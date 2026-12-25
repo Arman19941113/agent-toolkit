@@ -1,7 +1,7 @@
 interface:
   display_name: "Skill Style Guide"
-  short_description: "新建或修改 Skill 时，统一命名、正文语言和界面文案格式"
-  default_prompt: "请用 $skill-style-guide 检查并统一这个 Skill 的命名、正文语言和界面文案，保留英文专业术语和产品名称。"
+  short_description: "规范 Skill 命名和界面文案，统一描述与正文的语言"
+  default_prompt: "用 $skill-style-guide 规范这个 Skill 的命名和界面文案，统一描述与正文的语言，保留英文专业术语和产品名称。"
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"
 

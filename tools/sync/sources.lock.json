@@ -4,7 +4,7 @@
     "skills": {
       "opensrc": {
         "path": "skills/opensrc",
-        "hash": "0f8fd16506a509123848d84506fa7369ba3a00d47cdf26d132628af261ad72e1"
+        "hash": "c4d9c8b38a4fec64a1f6710611a5553019fe369af68df147ff7d77d4773cd84d"
       }
     },
     "license": "1c2d9ff87e2d47005f47fb3b73ca92279cc0c7cc825ebc95d8cdde0e48719652"
@@ -14,7 +14,7 @@
     "skills": {
       "scrapling-official": {
         "path": "agent-skill/Scrapling-Skill",
-        "hash": "e1805426c93fb6ba5dbdcc6fe13bf71bb4ecaf91e53cc62f1324726300581544"
+        "hash": "b784073a17ccf6a011acc51d7437c3292d251b4d6a4825aa4199dbc88103a31f"
       }
     },
     "license": "56e7bffc15cabc637704b952e1592624315611272637f40874535f7745904444"
@@ -28,7 +28,7 @@
       },
       "retro": {
         "path": "skills/engineering/retro",
-        "hash": "94d3174c3488ee52f22ff51cf4b5be701b93f15ef152e789325fa2adcdd95955"
+        "hash": "cffa5715fb6b43bb7241c0eb937e3253f6451d6589ed3d7fc494965049d92428"
       }
     },
     "license": "67e5c23645b2d2b25598e44eff5510102feb7325e50048edc20d318416d98d61"
@@ -48,7 +48,7 @@
     "skills": {
       "mmx-cli": {
         "path": "skill",
-        "hash": "19e446f4f734b4b892141357fae20522564248f602a698156dc1f9aafe613cb0"
+        "hash": "7ba8f168cad3ac4209554595f2c83763f0cd854f08f2f339e2247f94d1336297"
       }
     },
     "license": null

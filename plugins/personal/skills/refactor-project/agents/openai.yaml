@@ -1,7 +1,7 @@
 interface:
   display_name: "Refactor Project"
-  short_description: "优化项目架构、模块边界、文件组织、命名、界面文案和翻译"
-  default_prompt: "用 $refactor-project 检查架构、模块职责、文件组织、命名、界面文案和翻译，实施有明确维护收益的改进并验证。"
+  short_description: "优化项目架构、模块职责、文件组织、命名、界面文案和本地化"
+  default_prompt: "用 $refactor-project 找出影响项目维护的具体问题，以最小改动完成重构，并验证现有行为保持不变。"
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"
 

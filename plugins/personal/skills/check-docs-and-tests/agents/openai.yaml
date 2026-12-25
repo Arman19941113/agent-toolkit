@@ -1,7 +1,7 @@
 interface:
   display_name: "Check Docs and Tests"
   short_description: "核对文档、注释和提示词的准确性，检查测试能否发现行为回归"
-  default_prompt: "用 $check-docs-and-tests 检查文档是否准确、测试是否有效，以最小改动修复已确认的问题。"
+  default_prompt: "用 $check-docs-and-tests 核对文档、注释和提示词，检查测试能否发现行为回归，以最小改动修复已确认的问题，对代码实现和工程配置问题只做报告。"
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"
 

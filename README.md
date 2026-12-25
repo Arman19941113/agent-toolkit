@@ -28,15 +28,15 @@ codex plugin marketplace upgrade agent-toolkit
 | Skill | 用途 | 自动调用 |
 | --- | --- | :---: |
 | [check-docs-and-tests](plugins/personal/skills/check-docs-and-tests/SKILL.md) | 核对文档、注释和提示词的准确性，检查测试能否发现行为回归 |  |
-| [git-commit](plugins/personal/skills/git-commit/SKILL.md) | 默认仅提交 Git 暂存区中的更改，按要求推送并在需要时设置上游分支 |  |
+| [git-commit](plugins/personal/skills/git-commit/SKILL.md) | 仅提交 Git 已暂存的更改，按需推送并自动设置缺失的上游分支 |  |
 | [init-react-project](plugins/personal/skills/init-react-project/SKILL.md) | 初始化 React + TypeScript 项目，配置 Vite+、Tailwind CSS 和 shadcn/ui |  |
 | [lark](plugins/personal/skills/lark/SKILL.md) | 通过 lark-cli 管理飞书文档、知识库、画板、表格、消息和日历 | ✅ |
-| [prompt-coach](plugins/personal/skills/prompt-coach/SKILL.md) | 复盘 Codex 对话中的提示词，找出有效写法和常见歧义，给出改写示例与练习 |  |
+| [prompt-coach](plugins/personal/skills/prompt-coach/SKILL.md) | 复盘 Codex 对话中的用户提示词，找出最值得改进的写作习惯，提供改写示例和练习 |  |
 | [prune-project](plugins/personal/skills/prune-project/SKILL.md) | 清理源码、文档和测试中的冗余内容，保留现有行为和测试覆盖 |  |
-| [refactor-project](plugins/personal/skills/refactor-project/SKILL.md) | 优化项目架构、模块边界、文件组织、命名、界面文案和翻译 |  |
-| [skill-style-guide](plugins/personal/skills/skill-style-guide/SKILL.md) | 新建或修改 Skill 时，统一命名、正文语言和界面文案格式 | ✅ |
-| [translate](plugins/personal/skills/translate/SKILL.md) | 中英双向翻译、词汇释义与英文润色，提供标准和口语化表达 |  |
-| [update-vp-deps](plugins/personal/skills/update-vp-deps/SKILL.md) | 将项目依赖、Vite+、Node.js 和 pnpm 升级到兼容的最新稳定版 |  |
+| [refactor-project](plugins/personal/skills/refactor-project/SKILL.md) | 优化项目架构、模块职责、文件组织、命名、界面文案和本地化 |  |
+| [skill-style-guide](plugins/personal/skills/skill-style-guide/SKILL.md) | 规范 Skill 命名和界面文案，统一描述与正文的语言 | ✅ |
+| [translate](plugins/personal/skills/translate/SKILL.md) | 中英互译、词汇释义与英文润色，提供标准和口语化的美式英语表达 |  |
+| [update-vp-deps](plugins/personal/skills/update-vp-deps/SKILL.md) | 迁移或升级 Vite+，将项目依赖、Node.js 和 pnpm 升级到兼容的最新稳定版 |  |
 
 ### Community
 
@@ -44,8 +44,8 @@ codex plugin marketplace upgrade agent-toolkit
 | --- | --- | :---: |
 | [handoff](plugins/community/skills/handoff/SKILL.md) | 将当前对话的关键决策、进展和待办整理成交接文档，方便新会话接手 |  |
 | [mmx-cli](plugins/community/skills/mmx-cli/SKILL.md) | 用 MiniMax CLI 生成文本、图像、语音和视频，支持音频转写和网页搜索 | ✅ |
-| [opensrc](plugins/community/skills/opensrc/SKILL.md) | 用 opensrc 获取依赖包对应版本的源码，追踪函数调用和内部实现 | ✅ |
-| [retro](plugins/community/skills/retro/SKILL.md) | 复盘编程会话，找出返工原因，提出改进项目指引、工具和自动检查的建议 |  |
+| [opensrc](plugins/community/skills/opensrc/SKILL.md) | 用 opensrc 按版本获取依赖源码，追踪函数调用并分析内部实现 | ✅ |
+| [retro](plugins/community/skills/retro/SKILL.md) | 复盘编程会话，分析返工原因和工具调用效率，提出改进建议 |  |
 | [scrapling-official](plugins/community/skills/scrapling-official/SKILL.md) | 用 Scrapling 抓取静态和动态网页，提取结构化数据 | ✅ |
 | [slidev](plugins/community/skills/slidev/SKILL.md) | 用 Slidev、Markdown 和 Vue 组件制作带代码高亮和交互演示的技术幻灯片 |  |
 
