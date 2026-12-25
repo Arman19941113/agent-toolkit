@@ -2,36 +2,54 @@
   "vercel-labs/opensrc": {
     "commit": "b51de60867e806da1839b33dd29c29424f12521b",
     "skills": {
-      "opensrc": "b3224e6f6e3377a1e1ef6d4b475e122ae77002c28410981f44a0c3d1a58c5cdc"
+      "opensrc": {
+        "path": "skills/opensrc",
+        "hash": "0f8fd16506a509123848d84506fa7369ba3a00d47cdf26d132628af261ad72e1"
+      }
     },
     "license": "1c2d9ff87e2d47005f47fb3b73ca92279cc0c7cc825ebc95d8cdde0e48719652"
   },
   "D4Vinci/Scrapling": {
     "commit": "5ada7ab81b4e82423b78b95f71a716182730f8b8",
     "skills": {
-      "scrapling-official": "b1270b370c9361d6d52af2604724f45a5dcf8d67214045cae151339af695a396"
+      "scrapling-official": {
+        "path": "agent-skill/Scrapling-Skill",
+        "hash": "e1805426c93fb6ba5dbdcc6fe13bf71bb4ecaf91e53cc62f1324726300581544"
+      }
     },
     "license": "56e7bffc15cabc637704b952e1592624315611272637f40874535f7745904444"
   },
   "mattpocock/skills": {
     "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
     "skills": {
-      "handoff": "d31b929d1607d6746c3c113c3c13d15f392f4794281195c62dedf8a13a6b5ded",
-      "retro": "58d3d23957f4736711556a39045b85492396356553b95400265bbecb7077dc0a"
+      "handoff": {
+        "path": "skills/productivity/handoff",
+        "hash": "a4c08e8401cab92f8b93b584d4ab88976aa5a7180f7578ffe58d240a75c198f3"
+      },
+      "retro": {
+        "path": "skills/engineering/retro",
+        "hash": "94d3174c3488ee52f22ff51cf4b5be701b93f15ef152e789325fa2adcdd95955"
+      }
     },
     "license": "67e5c23645b2d2b25598e44eff5510102feb7325e50048edc20d318416d98d61"
   },
   "slidevjs/slidev": {
     "commit": "d6246eaf5087668cffa4756c9efa723a64fe4e96",
     "skills": {
-      "slidev": "4d1ace170f4814811cb0458089a86e416ffb920ffb80a100c98b6bc8be8c5a26"
+      "slidev": {
+        "path": "skills/slidev",
+        "hash": "4db160c71d03593c5427436252ccded5a814cccdcb93e63f1266ac932a03716d"
+      }
     },
     "license": "ec22dbfd30236fd29dabb3bd9f083eaae0f3e30c2636bf207128cc7be067d821"
   },
   "MiniMax-AI/cli": {
     "commit": "95de8fee916b1f1ae1d96069b31b9d7be05ed391",
     "skills": {
-      "mmx-cli": "12da3c92d5e0393cb64274ba2e3a32b39bb70e5e005bd51d190dfa75dece0af2"
+      "mmx-cli": {
+        "path": "skill",
+        "hash": "19e446f4f734b4b892141357fae20522564248f602a698156dc1f9aafe613cb0"
+      }
     },
     "license": null
   }

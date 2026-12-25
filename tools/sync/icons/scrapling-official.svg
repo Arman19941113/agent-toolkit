@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 76 76">
+  <title>Scrapling</title>
+  <rect width="76" height="76" rx="18" fill="#F1F2F3"/>
+  <g fill="none" stroke="#282B30" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(6 6)">
+    <path d="M29 55A24 24 0 1 1 56 29M10 23H54M10 39H28"/>
+    <path d="M31 8Q12 29 29 55M33 8Q40 15 41 23"/>
+    <path stroke="#DA5921" d="M46 33V57M36 47 46 57 56 47"/>
+  </g>
+</svg>

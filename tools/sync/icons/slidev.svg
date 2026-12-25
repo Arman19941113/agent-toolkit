@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 76 76">
+  <title>Slidev</title>
+  <rect width="76" height="76" rx="18" fill="#F1F2F3"/>
+  <g fill="none" stroke="#282B30" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(6 6)">
+    <path d="M5 9H59M9 9V39Q9 44 14 44H50Q55 44 55 39V9M32 45V50M20 57 32 50 44 57"/>
+    <path stroke="#DA5921" d="M19 33 28 24 35 31 45 20"/>
+  </g>
+</svg>

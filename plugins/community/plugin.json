@@ -1,12 +1,15 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "community",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "社区开源 Skill 集合。",
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "A Community"
+        "displayName": "A Community",
+        "brandColor": "#E9672C",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg"
       }
     }
   }

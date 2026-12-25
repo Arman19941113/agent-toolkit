@@ -1,5 +1,8 @@
 interface:
   display_name: "Handoff"
-  short_description: "Compact a conversation into a handoff"
+  short_description: "将当前对话的关键决策、进展和待办整理成交接文档，方便新会话接手"
+  default_prompt: 用 $handoff 为下一个会话整理交接文档，说明已完成的工作、关键决策和下一步，并告诉我文档路径。
+  icon_small: ./assets/icon.svg
+  icon_large: ./assets/icon.svg
 policy:
   allow_implicit_invocation: false

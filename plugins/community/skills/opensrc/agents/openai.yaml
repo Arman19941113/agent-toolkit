@@ -1,0 +1,6 @@
+interface:
+  display_name: Opensrc
+  short_description: 用 opensrc 获取依赖包对应版本的源码，追踪函数调用和内部实现
+  default_prompt: 用 $opensrc 获取当前项目所用版本的依赖源码，追踪指定函数的调用过程，并标出关键文件和行号。
+  icon_small: ./assets/icon.svg
+  icon_large: ./assets/icon.svg

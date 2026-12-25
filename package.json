@@ -5,10 +5,10 @@
     "node": ">=22"
   },
   "scripts": {
-    "sync": "node scripts/sync.mjs",
-    "check": "node scripts/sync.mjs --check",
-    "validate": "node scripts/validate.mjs",
-    "test": "node --test"
+    "sync": "node tools/sync/sync.mjs",
+    "check": "node tools/sync/sync.mjs --check",
+    "validate": "node tools/validate.mjs",
+    "test": "node --test \"tools/**/*.test.mjs\""
   },
   "dependencies": {
     "yaml": "^2.8.2"

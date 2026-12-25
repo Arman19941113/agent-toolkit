@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 76 76">
+  <title>Retro</title>
+  <rect width="76" height="76" rx="18" fill="#F1F2F3"/>
+  <g fill="none" stroke="#282B30" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(6 6)">
+    <path d="M8 12V26H22M9 25A24 24 0 1 1 11 44"/>
+    <path stroke="#DA5921" d="M33 18V33L43 39"/>
+  </g>
+</svg>

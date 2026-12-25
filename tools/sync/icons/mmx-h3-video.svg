@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 76 76">
+  <title>MiniMax H3 Video</title>
+  <rect width="76" height="76" rx="18" fill="#F1F2F3"/>
+  <g fill="none" stroke="#282B30" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(6 6)">
+    <path d="M7 25H57V49Q57 56 50 56H14Q7 56 7 49Z"/>
+    <path d="M7 25 5 15 54 6 56 16ZM21 12 29 20M38 9 46 17"/>
+    <path stroke="#EC4946" d="M28 35 38 41 28 47Z" fill="#EC4946" stroke-width="3"/>
+  </g>
+</svg>

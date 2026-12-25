@@ -1,0 +1,68 @@
+{
+  "handoff": {
+    "repo": "mattpocock/skills",
+    "path": "skills/productivity/handoff",
+    "manual": true,
+    "interface": {
+      "display_name": "Handoff",
+      "short_description": "将当前对话的关键决策、进展和待办整理成交接文档，方便新会话接手",
+      "default_prompt": "用 $handoff 为下一个会话整理交接文档，说明已完成的工作、关键决策和下一步，并告诉我文档路径。"
+    }
+  },
+  "mmx-cli": {
+    "repo": "MiniMax-AI/cli",
+    "path": "skill",
+    "interface": {
+      "display_name": "MiniMax CLI",
+      "short_description": "用 MiniMax CLI 生成文本、图像、语音和视频，支持音频转写和网页搜索",
+      "default_prompt": "用 $mmx-cli 将我提供的录音转写为文字，再整理出讨论要点和待办事项。"
+    },
+    "nested": {
+      "mmx-h3-video": {
+        "interface": {
+          "display_name": "MiniMax H3 Video",
+          "short_description": "用 MiniMax H3 根据文字或参考素材生成视频，跟踪进度并下载成片",
+          "default_prompt": "用 $mmx-h3-video 根据我提供的参考图和场景描述优化视频提示词，检查素材是否符合 MiniMax H3 的要求，确认后再生成并下载视频。"
+        }
+      }
+    }
+  },
+  "opensrc": {
+    "repo": "vercel-labs/opensrc",
+    "path": "skills/opensrc",
+    "interface": {
+      "display_name": "Opensrc",
+      "short_description": "用 opensrc 获取依赖包对应版本的源码，追踪函数调用和内部实现",
+      "default_prompt": "用 $opensrc 获取当前项目所用版本的依赖源码，追踪指定函数的调用过程，并标出关键文件和行号。"
+    }
+  },
+  "retro": {
+    "repo": "mattpocock/skills",
+    "path": "skills/engineering/retro",
+    "manual": true,
+    "interface": {
+      "display_name": "Retro",
+      "short_description": "复盘编程会话，找出返工原因，提出改进项目指引、工具和自动检查的建议",
+      "default_prompt": "用 $retro 复盘这次编程会话，找出最耗时或反复出错的环节，说明哪些项目指引或自动检查可以避免这些问题。"
+    }
+  },
+  "scrapling-official": {
+    "repo": "D4Vinci/Scrapling",
+    "path": "agent-skill/Scrapling-Skill",
+    "interface": {
+      "display_name": "Scrapling",
+      "short_description": "用 Scrapling 抓取静态和动态网页，提取结构化数据",
+      "default_prompt": "用 $scrapling-official 从我提供的网页中提取文章标题、链接和发布日期，整理成表格。"
+    }
+  },
+  "slidev": {
+    "repo": "slidevjs/slidev",
+    "path": "skills/slidev",
+    "manual": true,
+    "interface": {
+      "display_name": "Slidev",
+      "short_description": "用 Slidev、Markdown 和 Vue 组件制作带代码高亮和交互演示的技术幻灯片",
+      "default_prompt": "用 $slidev 把当前项目的 README 制作成一套技术分享幻灯片，配上关键代码示例和演讲者备注。"
+    }
+  }
+}

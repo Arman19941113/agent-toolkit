@@ -1,0 +1,6 @@
+interface:
+  display_name: "Lark"
+  short_description: "通过 lark-cli 管理飞书文档、知识库、画板、表格、消息和日历"
+  default_prompt: "用 $lark 读取我提供的飞书文档，概括要点并列出待办事项。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"

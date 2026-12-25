@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 76 76">
+  <title>Prompt Coach</title>
+  <rect width="76" height="76" rx="18" fill="#181818"/>
+  <g fill="none" stroke="#FFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(6 6)">
+    <path d="M18 9H46Q56 9 56 19V37Q56 47 46 47H27L13 56V46Q8 44 8 37V19Q8 9 18 9Z"/>
+    <path fill="#FFF" stroke="none" d="M29 18V22Q24 23 24 27H29V37H19V29Q19 19 29 18ZM45 18V22Q40 23 40 27H45V37H35V29Q35 19 45 18Z"/>
+  </g>
+</svg>

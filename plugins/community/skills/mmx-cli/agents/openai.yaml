@@ -1,0 +1,6 @@
+interface:
+  display_name: MiniMax CLI
+  short_description: 用 MiniMax CLI 生成文本、图像、语音和视频，支持音频转写和网页搜索
+  default_prompt: 用 $mmx-cli 将我提供的录音转写为文字，再整理出讨论要点和待办事项。
+  icon_small: ./assets/icon.svg
+  icon_large: ./assets/icon.svg

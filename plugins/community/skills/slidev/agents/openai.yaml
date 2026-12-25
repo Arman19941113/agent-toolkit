@@ -1,5 +1,8 @@
 interface:
   display_name: Slidev
-  short_description: Slidev · 仅手动调用
+  short_description: 用 Slidev、Markdown 和 Vue 组件制作带代码高亮和交互演示的技术幻灯片
+  default_prompt: 用 $slidev 把当前项目的 README 制作成一套技术分享幻灯片，配上关键代码示例和演讲者备注。
+  icon_small: ./assets/icon.svg
+  icon_large: ./assets/icon.svg
 policy:
   allow_implicit_invocation: false

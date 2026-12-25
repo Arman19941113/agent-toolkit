@@ -1,5 +1,8 @@
 interface:
   display_name: "Retro"
-  short_description: "Conduct a retrospective on a coding session."
+  short_description: "复盘编程会话，找出返工原因，提出改进项目指引、工具和自动检查的建议"
+  default_prompt: 用 $retro 复盘这次编程会话，找出最耗时或反复出错的环节，说明哪些项目指引或自动检查可以避免这些问题。
+  icon_small: ./assets/icon.svg
+  icon_large: ./assets/icon.svg
 policy:
   allow_implicit_invocation: false

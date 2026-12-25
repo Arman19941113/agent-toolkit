@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 76 76">
+  <title>Update Vite+ Dependencies</title>
+  <rect width="76" height="76" rx="18" fill="#181818"/>
+  <g fill="none" stroke="#FFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(6 6)">
+    <path d="M8 28A24 24 0 0 1 53 21M54 9V22H41M56 36A24 24 0 0 1 11 43M10 55V42H23"/>
+    <path d="M35 19 23 34H35L29 45 42 30H30Z" stroke-width="2" fill="#FFF"/>
+  </g>
+</svg>

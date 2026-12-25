@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 76 76">
+  <title>Check Docs and Tests</title>
+  <rect width="76" height="76" rx="18" fill="#181818"/>
+  <g fill="none" stroke="#FFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(6 6)">
+    <path d="M12 14Q12 7 19 7H37L52 22V50Q52 57 45 57H19Q12 57 12 50Z"/>
+    <path d="M36 8V18Q36 23 41 23H51"/>
+    <path d="m22 38 7 7 13-14"/>
+  </g>
+</svg>

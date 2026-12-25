@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 76 76">
+  <title>MiniMax CLI</title>
+  <rect width="76" height="76" rx="18" fill="#F1F2F3"/>
+  <g fill="none" stroke="#282B30" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(6 6)">
+    <rect x="6" y="10" width="52" height="44" rx="8"/>
+    <path stroke="#EC4946" d="M17 23 27 32 17 41M35 41H45"/>
+  </g>
+</svg>

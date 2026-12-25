@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 76 76">
+  <title>Lark</title>
+  <rect width="76" height="76" rx="18" fill="#181818"/>
+  <g fill="none" stroke="#FFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(6 6)">
+    <path d="M7 51C19 45 27 35 36 23Q44 12 52 21L58 24 51 28C44 41 38 51 7 51Z"/>
+    <path d="M23 37Q13 28 9 12Q27 15 35 24"/>
+  </g>
+</svg>
