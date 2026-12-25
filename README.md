@@ -34,7 +34,7 @@ codex plugin marketplace upgrade agent-toolkit
 | [prompt-coach](plugins/personal/skills/prompt-coach/SKILL.md) | 复盘 Codex 对话中的用户提示词，找出最值得改进的写作习惯，提供改写示例和练习 |  |
 | [prune-project](plugins/personal/skills/prune-project/SKILL.md) | 清理源码、文档和测试中的冗余内容，保留现有行为和测试覆盖 |  |
 | [refactor-project](plugins/personal/skills/refactor-project/SKILL.md) | 优化项目架构、模块职责、文件组织、命名、界面文案和本地化 |  |
-| [skill-style-guide](plugins/personal/skills/skill-style-guide/SKILL.md) | 规范 Skill 命名和界面文案，统一描述与正文的语言 | ✅ |
+| [skill-authoring](plugins/personal/skills/skill-authoring/SKILL.md) | 规范 Skill 的创建与维护，统一命名、正文语言和界面文案 | ✅ |
 | [translate](plugins/personal/skills/translate/SKILL.md) | 中英互译、词汇释义与英文润色，提供标准和口语化的美式英语表达 |  |
 | [update-vp-deps](plugins/personal/skills/update-vp-deps/SKILL.md) | 迁移或升级 Vite+，将项目依赖、Node.js 和 pnpm 升级到兼容的最新稳定版 |  |
 

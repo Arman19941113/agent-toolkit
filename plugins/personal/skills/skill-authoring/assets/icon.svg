@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 76 76">
-  <title>Skill Style Guide</title>
+  <title>Skill Authoring</title>
   <rect width="76" height="76" rx="18" fill="#181818"/>
   <g fill="none" stroke="#FFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(6 6)">
     <path d="M7 18V10H39V18M23 10V50M15 50H27"/>
