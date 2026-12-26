@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "personal",
-  "version": "0.2.1",
+  "version": "0.3.1",
   "description": "个人经验 Skill 集合。",
   "extensions": {
     "com.openai": {

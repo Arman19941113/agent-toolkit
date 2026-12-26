@@ -1,0 +1,9 @@
+interface:
+  display_name: "Update Dev Tools"
+  short_description: "列出 Vite+、uv、Rust 和 Homebrew 更新命令，提供 Node.js 和 pnpm 最新稳定版的设置命令"
+  default_prompt: "用 $update-dev-tools 列出本机开发工具的升级命令和 Node.js、pnpm 的最新稳定版。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+
+policy:
+  allow_implicit_invocation: false
