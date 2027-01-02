@@ -37,7 +37,7 @@ codex plugin marketplace upgrade agent-toolkit
 | [refactor-project](plugins/personal/skills/refactor-project/SKILL.md) | 优化项目结构、模块职责、命名、界面文案和本地化 |  |
 | [skill-authoring](plugins/personal/skills/skill-authoring/SKILL.md) | 规范 Skill 命名和文案，检查插件版本 | ✅ |
 | [translate](plugins/personal/skills/translate/SKILL.md) | 中英互译、词义解释和英文润色 |  |
-| [update-dev-tools](plugins/personal/skills/update-dev-tools/SKILL.md) | 列出 Vite+、uv、Rust、Homebrew 升级命令及 Node.js、pnpm 版本设置命令，默认不执行 |  |
+| [update-dev-tools](plugins/personal/skills/update-dev-tools/SKILL.md) | 列出 Homebrew、Vite+ 和 Rust 的升级命令及 Node.js、pnpm 版本设置命令，默认不执行 |  |
 | [update-vp-project](plugins/personal/skills/update-vp-project/SKILL.md) | 迁移或升级 Vite+ 项目，更新依赖、Node.js、pnpm 和 CI 配置 |  |
 
 ### Community Skills

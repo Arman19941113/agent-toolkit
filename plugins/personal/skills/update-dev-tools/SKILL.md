@@ -1,6 +1,6 @@
 ---
 name: update-dev-tools
-description: 提供本机 Vite+、uv、Rust 和 Homebrew 的更新命令，以及 Node.js 和 pnpm 最新稳定版的全局默认版本设置命令。
+description: 提供本机 Homebrew、Vite+ 和 Rust 的更新命令，以及 Node.js 和 pnpm 最新稳定版的全局默认版本设置命令。
 ---
 
 # 更新本机开发工具
@@ -16,17 +16,14 @@ description: 提供本机 Vite+、uv、Rust 和 Homebrew 的更新命令，以�
 更新本机开发工具：
 
 ```sh
+# Homebrew
+brew update && brew upgrade --no-quit
+
 # Vite+ CLI
 vp upgrade
 
-# uv
-uv self update
-
 # Rust
 rustup update
-
-# Homebrew
-brew update && brew upgrade --no-quit
 ```
 
 | 工具                                          | 当前版本           | 最新稳定版           |
